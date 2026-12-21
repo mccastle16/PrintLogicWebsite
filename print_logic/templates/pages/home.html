@@ -1,5 +1,230 @@
 {% extends "pages/base.html" %}
+{% load static %}
+{% block title %}Printlogic Systems | Office printers and document solutions in Doral, Florida{% endblock %}
 {% block content %}
-  <h1>Hello!</h1>
-  <button class="btn btn-primary">Bootstrap works</button>
+<div class="hero">
+  {# Placeholder image: replace with a real photo before launch. #}
+  <img class="hero-photo" src="{% static 'pages/img/hero-placeholder.jpg' %}" alt="" width="1792" height="768" fetchpriority="high">
+
+  <nav class="site-nav navbar navbar-expand-md" data-bs-theme="dark" aria-label="Main">
+    <div class="wrap">
+      <a class="navbar-brand" href="{% url 'home' %}">
+        <img src="{% static 'pages/img/logo-dark-bg.png' %}" alt="Printlogic Systems" width="135" height="44">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-menu">
+        <a class="site-nav-link" href="#documents">Document solutions</a>
+        <a class="site-nav-link" href="#what-we-do">What we do</a>
+        <a class="site-nav-link" href="#about">About</a>
+        <a class="button button-small" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-text">
+    <p class="label enter">Serving South Florida, the Caribbean and Latin America</p>
+    <h1 class="enter enter-2">Office printers and the paperwork around them, <span>handled by one team.</span></h1>
+    <p class="hero-lead enter enter-3">Printlogic Systems sells, installs and services office printers and multifunction devices, and helps businesses move documents from paper to digital.</p>
+    <a class="button enter enter-3" href="#contact">Get in touch</a>
+  </header>
+</div>
+
+<main id="main">
+  <div class="dark">
+    <dl class="wrap facts">
+      <div><dt>50 years</dt><dd>Leadership experience in copiers and printers</dd></div>
+      <div><dt>A3 and A4</dt><dd>Office and desktop devices, color and black-and-white</dd></div>
+      <div><dt>Doral</dt><dd>Office and warehouse next to Miami International Airport</dd></div>
+    </dl>
+
+    <section class="wrap section" id="documents">
+      <p class="label">Document solutions</p>
+      <h2>We help businesses move from paper to digital, step by step.</h2>
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="step-summary">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-capture">Capture</button></h3>
+            <p>Scanning, printing and secure print release.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-capture">
+                <p class="sheet-title" aria-hidden="true">Capture</p>
+                <dl>
+                  <div><dt>Scanning</dt><dd>Paper becomes digital files.</dd></div>
+                  <div><dt>Printing</dt><dd>From office (A3) and desktop (A4) devices.</dd></div>
+                  <div><dt>Secure print release</dt><dd>A document prints only when its owner is at the device.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <div class="step-summary">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-manage">Manage</button></h3>
+            <p>Text recognition (OCR), indexing and digital filing.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-manage">
+                <p class="sheet-title" aria-hidden="true">Manage</p>
+                <dl>
+                  <div><dt>Text recognition (OCR)</dt><dd>Scanned pages become searchable text.</dd></div>
+                  <div><dt>Indexing</dt><dd>Each file is labeled so it can be found again.</dd></div>
+                  <div><dt>Digital filing</dt><dd>Documents are kept in one organized place.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <div class="step-summary">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-automate">Automate</button></h3>
+            <p>Approval workflows and links to ERP or document systems.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-automate">
+                <p class="sheet-title" aria-hidden="true">Automate</p>
+                <dl>
+                  <div><dt>Approval workflows</dt><dd>Documents go to the right person for sign-off.</dd></div>
+                  <div><dt>ERP links</dt><dd>Document data connects to your business system.</dd></div>
+                  <div><dt>Document system links</dt><dd>Files go to the document-management system you use.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <div class="step-summary">
+            <span class="step-number" aria-hidden="true">04</span>
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-support">Support</button></h3>
+            <p>Fleet monitoring, analytics, user training and ongoing help.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-support">
+                <p class="sheet-title" aria-hidden="true">Support</p>
+                <dl>
+                  <div><dt>Fleet monitoring</dt><dd>We keep an eye on your devices remotely.</dd></div>
+                  <div><dt>Analytics</dt><dd>You can see how your devices are used.</dd></div>
+                  <div><dt>Training and help</dt><dd>We show your staff how it works, and stay on hand.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="light">
+    <section class="wrap section" id="what-we-do">
+      <p class="label">What we do</p>
+      <h2>We sell, install and service office printers and copiers across Miami-Dade.</h2>
+      <div class="services">
+        <article class="reveal">
+          <h3>Equipment sales</h3>
+          <p>Multifunction devices that print, copy and scan, and dedicated printers. Color or black-and-white, in office (A3) and desktop (A4) sizes.</p>
+        </article>
+        <article class="reveal">
+          <h3>Installation and repair</h3>
+          <p>Our own technicians install, diagnose and repair. Our Doral warehouse stocks machines, toner, spare parts and replacement units.</p>
+        </article>
+        <article class="reveal">
+          <h3>Managed print service</h3>
+          <p>One ongoing contract for your whole printer fleet, with remote monitoring, updates and helpdesk support.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section industries" id="industries">
+      <h2>Who we work with</h2>
+      <div class="industry-list">
+        <article class="reveal">
+          <h3>Logistics, distribution and trade</h3>
+          <p>Shipping paperwork, warehouse admin, and printing and scanning across several sites.</p>
+        </article>
+        <article class="reveal">
+          <h3>Healthcare, finance and professional services</h3>
+          <p>Secure printing, records capture and document workflows.</p>
+        </article>
+        <article class="reveal">
+          <h3>Corporate offices, public institutions and education</h3>
+          <p>Office printer fleets, central management and department printing.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="dark">
+    <section class="wrap section split" id="export">
+      <div>
+        <p class="label">Caribbean and Latin America</p>
+        <h2>A base for the region, next to Miami International Airport.</h2>
+      </div>
+      <div class="split-body reveal">
+        <p>We ship equipment, supplies and parts from our Doral warehouse.</p>
+        <p>We support customers and partners across the Caribbean and Latin America.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="light">
+    <section class="wrap section" id="about">
+      <p class="label">About</p>
+      <h2>An independent U.S. company, led by a team with 50 years in copiers and printers.</h2>
+      <p class="about-intro">Printlogic Systems sells, installs and services office printers and multifunction devices from our office and warehouse in Doral, Florida. We manage printer fleets, help businesses move from paper to digital, and ship equipment, supplies and parts to the Caribbean and Latin America.</p>
+      <div class="leaders">
+        <article class="reveal">
+          {# Swap for <img class="leader-photo" src="..." alt="Don Chehin"> when the photo is ready. #}
+          <div class="leader-photo">Photo to come</div>
+          <h3>Don Chehin</h3>
+          <p class="leader-role">President and Director</p>
+          <p>Don leads Printlogic Systems. Our leadership team has worked in several locations across the Caribbean and South America, and brings that experience to our U.S. company.</p>
+        </article>
+        <article class="reveal">
+          {# Swap for <img class="leader-photo" src="..." alt="Santiago Chehin"> when the photo is ready. #}
+          <div class="leader-photo">Photo to come</div>
+          <h3>Santiago Chehin</h3>
+          <p class="leader-role">U.S. operations</p>
+          <p>Santiago runs our U.S. operation, based in Doral, and holds an MSc in Data Science.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="dark">
+    <section class="wrap section contact" id="contact">
+      <div>
+        <p class="label">Get in touch</p>
+        <h2>Call us, or send an email. A real person answers.</h2>
+        <dl class="contact-list">
+          <div><dt>Phone</dt><dd><a href="tel:+17865835335">786.583.5335</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:schehin@dscglobalsolutions.com">schehin@<wbr>dscglobalsolutions.com</a></dd></div>
+          <div>
+            <dt>Office and warehouse</dt>
+            <dd>
+              <address>8264 NW 14th St<br>Doral, FL 33126-1502</address>
+              <a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=8264+NW+14th+St%2C+Doral%2C+FL+33126" target="_blank" rel="noopener">Open in Google Maps</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <img class="building reveal" src="{% static 'pages/img/building.jpg' %}" alt="The Printlogic Systems building in Doral, with the company sign above the entrance" width="406" height="305" loading="lazy">
+    </section>
+  </div>
+</main>
+
+<footer class="dark">
+  <div class="wrap site-footer">
+    <img src="{% static 'pages/img/logo-dark-bg.png' %}" alt="" width="110" height="36">
+    <p>&copy; {% now "Y" %} Printlogic Systems LLC</p>
+  </div>
+</footer>
 {% endblock %}
