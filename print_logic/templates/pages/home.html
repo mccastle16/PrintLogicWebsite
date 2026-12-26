@@ -15,8 +15,9 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="site-menu">
-        <a class="site-nav-link" href="#documents">Document solutions</a>
         <a class="site-nav-link" href="#what-we-do">What we do</a>
+        <a class="site-nav-link" href="#documents">Document solutions</a>
+        <a class="site-nav-link" href="#location">Location</a>
         <a class="site-nav-link" href="#about">About</a>
         <a class="button button-small" href="#contact">Get in touch</a>
       </div>
@@ -32,18 +33,38 @@
 </div>
 
 <main id="main">
-  <div class="dark">
-    <dl class="wrap facts">
-      <div><dt>50 years</dt><dd>Leadership experience in copiers and printers</dd></div>
-      <div><dt>A3 and A4</dt><dd>Office and desktop devices, color and black-and-white</dd></div>
-      <div><dt>Doral</dt><dd>Office and warehouse next to Miami International Airport</dd></div>
-    </dl>
+  <div class="light">
+    <section class="wrap section" id="what-we-do">
+      <div class="services-head reveal">
+        <h2>Your local print partner, right here in Doral.</h2>
+        <p class="services-lead">We sell, install and service office printers and copiers across <span class="nowrap">Miami-Dade</span>.</p>
+        <p class="label">What we do</p>
+      </div>
+      <div class="papers">
+        <article class="paper">
+          <h3>Equipment sales</h3>
+          <p>Multifunction devices that print, copy and scan, and dedicated printers. Color or black-and-white, A3 and A4.</p>
+        </article>
+        <article class="paper">
+          <h3>Installation and repair</h3>
+          <p>Our own technicians install, diagnose and repair your devices.</p>
+        </article>
+        <article class="paper">
+          <h3>Parts and toner</h3>
+          <p>Our Doral warehouse stocks machines, toner, spare parts and replacement units.</p>
+        </article>
+        <article class="paper">
+          <h3>Managed print service</h3>
+          <p>One contract for your whole printer fleet, with remote monitoring, updates and helpdesk support.</p>
+        </article>
+      </div>
+    </section>
 
     <section class="wrap section" id="documents">
       <p class="label">Document solutions</p>
       <h2>We help businesses move from paper to digital, step by step.</h2>
       <ol class="steps">
-        <li class="step reveal">
+        <li class="step">
           <div class="step-summary">
             <span class="step-number" aria-hidden="true">01</span>
             <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-capture">Capture</button></h3>
@@ -62,7 +83,7 @@
             </div>
           </div>
         </li>
-        <li class="step reveal">
+        <li class="step">
           <div class="step-summary">
             <span class="step-number" aria-hidden="true">02</span>
             <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-manage">Manage</button></h3>
@@ -81,7 +102,7 @@
             </div>
           </div>
         </li>
-        <li class="step reveal">
+        <li class="step">
           <div class="step-summary">
             <span class="step-number" aria-hidden="true">03</span>
             <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-automate">Automate</button></h3>
@@ -100,7 +121,7 @@
             </div>
           </div>
         </li>
-        <li class="step reveal">
+        <li class="step">
           <div class="step-summary">
             <span class="step-number" aria-hidden="true">04</span>
             <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-support">Support</button></h3>
@@ -123,100 +144,86 @@
     </section>
   </div>
 
-  <div class="light">
-    <section class="wrap section" id="what-we-do">
-      <p class="label">What we do</p>
-      <h2>We sell, install and service office printers and copiers across Miami-Dade.</h2>
-      <div class="services">
-        <article class="reveal">
-          <h3>Equipment sales</h3>
-          <p>Multifunction devices that print, copy and scan, and dedicated printers. Color or black-and-white, in office (A3) and desktop (A4) sizes.</p>
-        </article>
-        <article class="reveal">
-          <h3>Installation and repair</h3>
-          <p>Our own technicians install, diagnose and repair. Our Doral warehouse stocks machines, toner, spare parts and replacement units.</p>
-        </article>
-        <article class="reveal">
-          <h3>Managed print service</h3>
-          <p>One ongoing contract for your whole printer fleet, with remote monitoring, updates and helpdesk support.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap section industries" id="industries">
-      <h2>Who we work with</h2>
-      <div class="industry-list">
-        <article class="reveal">
-          <h3>Logistics, distribution and trade</h3>
-          <p>Shipping paperwork, warehouse admin, and printing and scanning across several sites.</p>
-        </article>
-        <article class="reveal">
-          <h3>Healthcare, finance and professional services</h3>
-          <p>Secure printing, records capture and document workflows.</p>
-        </article>
-        <article class="reveal">
-          <h3>Corporate offices, public institutions and education</h3>
-          <p>Office printer fleets, central management and department printing.</p>
-        </article>
+  <div class="light industry-band">
+    <section class="wrap section" id="industries" aria-label="Industries">
+      <p class="statement"><span>We work across industries:</span> shipping paperwork for logistics and trade, secure printing for healthcare and finance, and printer fleets for offices, public institutions and schools.</p>
+      <div class="warehouse reveal">
+        <img src="{% static 'pages/img/hero-placeholder.jpg' %}" alt="" loading="lazy">
       </div>
     </section>
   </div>
 
   <div class="dark">
-    <section class="wrap section split" id="export">
-      <div>
-        <p class="label">Caribbean and Latin America</p>
-        <h2>A base for the region, next to Miami International Airport.</h2>
+    <section class="wrap section" id="location">
+      {# Map and title split the width; site.js zooms the map out from Doral to the region on scroll. #}
+      <div class="map-stage">
+        <div class="map-title">
+          <h2>A regional partner from Doral.</h2>
+          <span class="map-rule" aria-hidden="true"></span>
+        </div>
+        <div class="map-panel">
+          {% include "pages/_region_map.html" %}
+        </div>
+        <span class="map-divider" aria-hidden="true"></span>
       </div>
-      <div class="split-body reveal">
-        <p>We ship equipment, supplies and parts from our Doral warehouse.</p>
-        <p>We support customers and partners across the Caribbean and Latin America.</p>
+      <div class="places">
+        <div class="place-base">
+          <p>Our office and warehouse sit right next to Miami International Airport. That makes Doral a natural base for shipping equipment, supplies and parts to customers and partners across the region.</p>
+        </div>
+        <div>
+          <h3>The Caribbean and Latin America</h3>
+          <p>We export to businesses and partners across the region, including Suriname, Aruba, St. Martin and Curaçao. Our team already knows these markets from its work there.</p>
+        </div>
+        <div>
+          <h3>South Florida</h3>
+          <p>Locally, we start in Doral, Airport West, Medley, Hialeah and the rest of Miami-Dade, then expand into Broward.</p>
+        </div>
+      </div>
+      <div class="address-card">
+        <img src="{% static 'pages/img/building.jpg' %}" alt="The Printlogic Systems building in Doral, with the company sign above the entrance" width="406" height="305" loading="lazy">
+        <div>
+          <address>8264 NW 14th St<br>Doral, FL 33126-1502</address>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=8264+NW+14th+St%2C+Doral%2C+FL+33126" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
       </div>
     </section>
   </div>
 
-  <div class="light">
-    <section class="wrap section" id="about">
-      <p class="label">About</p>
-      <h2>An independent U.S. company, led by a team with 50 years in copiers and printers.</h2>
-      <p class="about-intro">Printlogic Systems sells, installs and services office printers and multifunction devices from our office and warehouse in Doral, Florida. We manage printer fleets, help businesses move from paper to digital, and ship equipment, supplies and parts to the Caribbean and Latin America.</p>
+  <div class="dark">
+    <section class="wrap section about" id="about">
+      <div class="about-head reveal">
+        <p class="label">About us</p>
+        <h2>50 years in copiers and printers.</h2>
+        <p class="about-intro">That is the experience our leadership team brings to Printlogic Systems, an independent U.S. company. They have worked in several locations across the Caribbean and South America.</p>
+      </div>
       <div class="leaders">
-        <article class="reveal">
+        <article>
           {# Swap for <img class="leader-photo" src="..." alt="Don Chehin"> when the photo is ready. #}
           <div class="leader-photo">Photo to come</div>
           <h3>Don Chehin</h3>
           <p class="leader-role">President and Director</p>
-          <p>Don leads Printlogic Systems. Our leadership team has worked in several locations across the Caribbean and South America, and brings that experience to our U.S. company.</p>
+          <p>Don leads Printlogic Systems.</p>
         </article>
-        <article class="reveal">
+        <article>
           {# Swap for <img class="leader-photo" src="..." alt="Santiago Chehin"> when the photo is ready. #}
           <div class="leader-photo">Photo to come</div>
           <h3>Santiago Chehin</h3>
           <p class="leader-role">U.S. operations</p>
-          <p>Santiago runs our U.S. operation, based in Doral, and holds an MSc in Data Science.</p>
+          <p>Santiago runs our U.S. operation and holds an MSc in Data Science.</p>
         </article>
       </div>
     </section>
   </div>
 
   <div class="dark">
-    <section class="wrap section contact" id="contact">
+    <section class="wrap section" id="contact">
       <div>
-        <p class="label">Get in touch</p>
-        <h2>Call us, or send an email. A real person answers.</h2>
-        <dl class="contact-list">
-          <div><dt>Phone</dt><dd><a href="tel:+17865835335">786.583.5335</a></dd></div>
-          <div><dt>Email</dt><dd><a href="mailto:schehin@dscglobalsolutions.com">schehin@<wbr>dscglobalsolutions.com</a></dd></div>
-          <div>
-            <dt>Office and warehouse</dt>
-            <dd>
-              <address>8264 NW 14th St<br>Doral, FL 33126-1502</address>
-              <a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=8264+NW+14th+St%2C+Doral%2C+FL+33126" target="_blank" rel="noopener">Open in Google Maps</a>
-            </dd>
-          </div>
-        </dl>
+        <p class="label">Contact us</p>
+      <dl class="contact-list">
+        <div><dt>Phone</dt><dd><a class="text-link" href="tel:+17865835335">786.583.5335</a></dd></div>
+        <div><dt>Email</dt><dd><a class="text-link" href="mailto:schehin@dscglobalsolutions.com">schehin@<wbr>dscglobalsolutions.com</a></dd></div>
+      </dl>
       </div>
-      <img class="building reveal" src="{% static 'pages/img/building.jpg' %}" alt="The Printlogic Systems building in Doral, with the company sign above the entrance" width="406" height="305" loading="lazy">
     </section>
   </div>
 </main>

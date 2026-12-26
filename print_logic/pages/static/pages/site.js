@@ -53,6 +53,91 @@
     if (event.key === "Escape") closeOthers(null);
   });
 
+  // Regional map: starts on Doral and widens to the Caribbean and Suriname on scroll,
+  // inside its half of the stage beside the title.
+  const panel = document.querySelector(".map-panel");
+  if (panel) {
+    const find = (selector) => panel.querySelector(selector);
+    const stacked = window.matchMedia("(max-width: 767.98px)");
+    const camera = find("#map-camera");
+    const mapWindow = find("#map-window");
+    const south = find("#map-south");
+    const pin = find("#map-pin");
+    const doral = find("#map-doral");
+    const miami = find("#map-miami");
+    const labels = panel.querySelectorAll(".map-place");
+    const outlines = panel.querySelectorAll(".map-place-outline");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const clamp = (n) => Math.max(0, Math.min(1, n));
+    const mix = (a, b, t) => a + (b - a) * t;
+    const ease = (n) => { const t = clamp(n); return t * t * (3 - 2 * t); };
+    // Same order as the labels and outlines: St. Martin, Aruba, Curaçao, Suriname.
+    const places = [
+      { x: 700, y: 204, dx: 10, dy: -5, start: 0.48 },
+      { x: 568, y: 243, dx: -7, dy: -5, start: 0.55 },
+      { x: 592, y: 248, dx: 8, dy: -10, start: 0.62 },
+      { x: 815, y: 339, dx: 0, dy: 4, start: 0.71 },
+    ];
+    const position = (element, x, y) => {
+      element.setAttribute("x", x);
+      element.setAttribute("y", y);
+    };
+
+    const draw = () => {
+      // Zooms out while the map's top edge travels from 75% to 15% of the viewport height.
+      const viewport = window.innerHeight;
+      const progress = clamp((viewport * 0.75 - panel.getBoundingClientRect().top) / (viewport * 0.6));
+      const motion = reducedMotion.matches ? Number(progress > 0.1) : progress;
+      const zoom = ease(motion / 0.88);
+
+      // Beside the title (wider screens) the map has half the stage; on phones it runs full width.
+      const sideBySide = !stacked.matches;
+      const width = panel.clientWidth;
+      const height = panel.clientHeight;
+      const phone = width <= 540;
+      // Narrow screens crop the empty edges so the islands stay readable.
+      const regionalScale = Math.min(width / (width < 900 ? 690 : 1020), height / 485);
+      const scale = mix(Math.min(width / 410, height / 190), regionalScale, zoom);
+      // Beside the title, Doral sits toward the map's right edge with the Keys trailing left.
+      const x = mix(width * (sideBySide ? 0.68 : 0.407), width * 0.49 - 145 * regionalScale, zoom);
+      const y = mix(height * 0.4, height * 0.44 - 123 * regionalScale, zoom);
+      const left = x - 396 * scale;
+      const top = y - 91 * scale;
+
+      camera.setAttribute("transform", `translate(${left} ${top}) scale(${scale})`);
+      mapWindow.setAttribute("width", width);
+      mapWindow.setAttribute("height", height);
+
+      pin.setAttribute("cx", x);
+      pin.setAttribute("cy", y);
+      pin.setAttribute("r", mix(phone ? 4.5 : 7, 4, zoom));
+      doral.setAttribute("font-size", phone ? 13 : mix(20, 16, zoom));
+      miami.setAttribute("font-size", phone ? 12 : 16);
+      position(doral, x + 14, y + 3);
+      position(miami, x + 14, y + 23);
+      miami.style.opacity = 1 - ease(motion / 0.23);
+      south.setAttribute("y", y + 4);
+      const southX = sideBySide ? x - 118 * scale : width * 0.205;
+      Array.from(south.children).forEach((line) => line.setAttribute("x", southX));
+      south.style.opacity = phone ? 0 : 1 - ease(motion / 0.2);
+
+      places.forEach((place, index) => {
+        const opacity = ease((motion - place.start) / 0.15);
+        position(labels[index], left + place.x * scale + place.dx, top + place.y * scale + place.dy);
+        labels[index].setAttribute("font-size", phone ? 12 : 15);
+        labels[index].style.opacity = opacity;
+        outlines[index].style.opacity = opacity;
+      });
+    };
+
+    window.addEventListener("scroll", draw, { passive: true });
+    window.addEventListener("resize", draw);
+    reducedMotion.addEventListener("change", draw);
+    stacked.addEventListener("change", draw);
+    draw();
+  }
+
   // Close the phone menu after a link is chosen.
   const menu = document.getElementById("site-menu");
   if (!menu) return;
