@@ -42,20 +42,76 @@
       </div>
       <div class="papers">
         <article class="paper">
-          <h3>Equipment sales</h3>
-          <p>Multifunction devices that print, copy and scan, and dedicated printers. Color or black-and-white, A3 and A4.</p>
+          <div class="step-summary">
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-sales">Equipment sales</button></h3>
+            <p>Multifunction devices that print, copy and scan, and dedicated printers. Color or black-and-white, A3 and A4.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-sales">
+                <p class="sheet-title" aria-hidden="true">Equipment sales</p>
+                <dl>
+                  <div><dt>Multifunction devices</dt><dd>Print, copy and scan in one machine.</dd></div>
+                  <div><dt>Dedicated printers</dt><dd>Devices built for printing.</dd></div>
+                  <div><dt>Options</dt><dd>Color or black-and-white, A3 and A4.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </article>
         <article class="paper">
-          <h3>Installation and repair</h3>
-          <p>Our own technicians install, diagnose and repair your devices.</p>
+          <div class="step-summary">
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-repair">Installation and repair</button></h3>
+            <p>Our own technicians install, diagnose and repair your devices.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-repair">
+                <p class="sheet-title" aria-hidden="true">Installation and repair</p>
+                <dl>
+                  <div><dt>Installation</dt><dd>We set up your new devices.</dd></div>
+                  <div><dt>Diagnosis</dt><dd>We find out what is wrong.</dd></div>
+                  <div><dt>Repair</dt><dd>Our own technicians fix it.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </article>
         <article class="paper">
-          <h3>Parts and toner</h3>
-          <p>Our Doral warehouse stocks machines, toner, spare parts and replacement units.</p>
+          <div class="step-summary">
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-parts">Parts and toner</button></h3>
+            <p>Our Doral warehouse stocks machines, toner, spare parts and replacement units.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-parts">
+                <p class="sheet-title" aria-hidden="true">Parts and toner</p>
+                <dl>
+                  <div><dt>Machines and toner</dt><dd>Kept in stock in Doral.</dd></div>
+                  <div><dt>Spare parts</dt><dd>On hand for repairs.</dd></div>
+                  <div><dt>Replacement units</dt><dd>Ready when a device needs swapping.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </article>
         <article class="paper">
-          <h3>Managed print service</h3>
-          <p>One contract for your whole printer fleet, with remote monitoring, updates and helpdesk support.</p>
+          <div class="step-summary">
+            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-managed">Managed print service</button></h3>
+            <p>One contract for your whole printer fleet, with remote monitoring, updates and helpdesk support.</p>
+          </div>
+          <div class="sheet-slot">
+            <div class="sheet-clip">
+              <div class="sheet" id="sheet-managed">
+                <p class="sheet-title" aria-hidden="true">Managed print service</p>
+                <dl>
+                  <div><dt>Remote monitoring</dt><dd>We keep an eye on your fleet.</dd></div>
+                  <div><dt>Updates</dt><dd>Your devices stay up to date.</dd></div>
+                  <div><dt>Helpdesk support</dt><dd>Help when your staff needs it.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -63,120 +119,71 @@
     <section class="wrap section" id="documents">
       <p class="label">Document solutions</p>
       <h2>We help businesses move from paper to digital, step by step.</h2>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-summary">
-            <span class="step-number" aria-hidden="true">01</span>
-            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-capture">Capture</button></h3>
+      <div class="documents-layout">
+        {# Placeholder pictures of generic, unbranded devices. #}
+        <div class="printers">
+          <figure>
+            <img src="{% static 'pages/img/printer-office-a3.webp' %}" alt="Floor-standing office A3 multifunction printer" width="660" height="1044" loading="lazy">
+            <figcaption><strong>Office · A3</strong>Floor-standing multifunction device</figcaption>
+          </figure>
+          <figure>
+            <img src="{% static 'pages/img/printer-desktop-a4.webp' %}" alt="Compact desktop A4 printer" width="560" height="418" loading="lazy">
+            <figcaption><strong>Desktop · A4</strong>Compact printer or multifunction device</figcaption>
+          </figure>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Capture</h3>
             <p>Scanning, printing and secure print release.</p>
-          </div>
-          <div class="sheet-slot">
-            <div class="sheet-clip">
-              <div class="sheet" id="sheet-capture">
-                <p class="sheet-title" aria-hidden="true">Capture</p>
-                <dl>
-                  <div><dt>Scanning</dt><dd>Paper becomes digital files.</dd></div>
-                  <div><dt>Printing</dt><dd>From office (A3) and desktop (A4) devices.</dd></div>
-                  <div><dt>Secure print release</dt><dd>A document prints only when its owner is at the device.</dd></div>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-summary">
-            <span class="step-number" aria-hidden="true">02</span>
-            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-manage">Manage</button></h3>
+          </li>
+          <li>
+            <h3>Manage</h3>
             <p>Text recognition (OCR), indexing and digital filing.</p>
-          </div>
-          <div class="sheet-slot">
-            <div class="sheet-clip">
-              <div class="sheet" id="sheet-manage">
-                <p class="sheet-title" aria-hidden="true">Manage</p>
-                <dl>
-                  <div><dt>Text recognition (OCR)</dt><dd>Scanned pages become searchable text.</dd></div>
-                  <div><dt>Indexing</dt><dd>Each file is labeled so it can be found again.</dd></div>
-                  <div><dt>Digital filing</dt><dd>Documents are kept in one organized place.</dd></div>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-summary">
-            <span class="step-number" aria-hidden="true">03</span>
-            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-automate">Automate</button></h3>
+          </li>
+          <li>
+            <h3>Automate</h3>
             <p>Approval workflows and links to ERP or document systems.</p>
-          </div>
-          <div class="sheet-slot">
-            <div class="sheet-clip">
-              <div class="sheet" id="sheet-automate">
-                <p class="sheet-title" aria-hidden="true">Automate</p>
-                <dl>
-                  <div><dt>Approval workflows</dt><dd>Documents go to the right person for sign-off.</dd></div>
-                  <div><dt>ERP links</dt><dd>Document data connects to your business system.</dd></div>
-                  <div><dt>Document system links</dt><dd>Files go to the document-management system you use.</dd></div>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-summary">
-            <span class="step-number" aria-hidden="true">04</span>
-            <h3><button class="step-button" type="button" aria-expanded="false" aria-controls="sheet-support">Support</button></h3>
+          </li>
+          <li>
+            <h3>Support</h3>
             <p>Fleet monitoring, analytics, user training and ongoing help.</p>
-          </div>
-          <div class="sheet-slot">
-            <div class="sheet-clip">
-              <div class="sheet" id="sheet-support">
-                <p class="sheet-title" aria-hidden="true">Support</p>
-                <dl>
-                  <div><dt>Fleet monitoring</dt><dd>We keep an eye on your devices remotely.</dd></div>
-                  <div><dt>Analytics</dt><dd>You can see how your devices are used.</dd></div>
-                  <div><dt>Training and help</dt><dd>We show your staff how it works, and stay on hand.</dd></div>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </div>
     </section>
   </div>
 
-  <div class="light industry-band">
+  <div class="light">
     <section class="wrap section" id="industries" aria-label="Industries">
       <p class="statement"><span>We work across industries:</span> shipping paperwork for logistics and trade, secure printing for healthcare and finance, and printer fleets for offices, public institutions and schools.</p>
-      <div class="warehouse reveal">
-        <img src="{% static 'pages/img/hero-placeholder.jpg' %}" alt="" loading="lazy">
-      </div>
     </section>
   </div>
 
   <div class="dark">
     <section class="wrap section" id="location">
-      {# Map and title split the width; site.js zooms the map out from Doral to the region on scroll. #}
-      <div class="map-stage">
-        <div class="map-title">
-          <h2>A regional partner from Doral.</h2>
-          <span class="map-rule" aria-hidden="true"></span>
-        </div>
-        <div class="map-panel">
-          {% include "pages/_region_map.html" %}
-        </div>
-        <span class="map-divider" aria-hidden="true"></span>
-      </div>
-      <div class="places">
-        <div class="place-base">
-          <p>Our office and warehouse sit right next to Miami International Airport. That makes Doral a natural base for shipping equipment, supplies and parts to customers and partners across the region.</p>
-        </div>
-        <div>
-          <h3>The Caribbean and Latin America</h3>
-          <p>We export to businesses and partners across the region, including Suriname, Aruba, St. Martin and Curaçao. Our team already knows these markets from its work there.</p>
-        </div>
-        <div>
-          <h3>South Florida</h3>
-          <p>Locally, we start in Doral, Airport West, Medley, Hialeah and the rest of Miami-Dade, then expand into Broward.</p>
+      {# Map and title split the width. Map and text hold on screen while site.js zooms the map out from Doral. #}
+      <div class="map-track">
+        <div class="map-hold">
+          <div class="map-stage">
+            <div class="map-title">
+              <h2>A regional partner from Doral.</h2>
+              <span class="map-rule" aria-hidden="true"></span>
+              <p class="map-note">Exporting to Suriname, Aruba, St.&nbsp;Martin and Curaçao.</p>
+            </div>
+            <div class="map-panel">
+              {% include "pages/_region_map.html" %}
+            </div>
+            <span class="map-divider" aria-hidden="true"></span>
+          </div>
+          <div class="places">
+            <div class="place-base">
+              <p>Our office and warehouse sit right next to Miami International Airport. That makes Doral a natural base for shipping equipment, supplies and parts to customers and partners across the region.</p>
+            </div>
+            <div>
+              <h3>South Florida</h3>
+              <p>Locally, we start in Doral, Airport West, Medley, Hialeah and the rest of Miami-Dade, then expand into Broward.</p>
+            </div>
+          </div>
         </div>
       </div>
       <div class="address-card">

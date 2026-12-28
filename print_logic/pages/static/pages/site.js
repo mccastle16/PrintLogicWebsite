@@ -14,8 +14,8 @@
     blocks.forEach((block) => block.classList.add("is-visible"));
   }
 
-  // Printed sheets: slide out on hover, tap or Enter, and back in afterwards.
-  const steps = document.querySelectorAll(".step");
+  // What we do cards: a printed sheet slides out on hover, tap or Enter, and back in afterwards.
+  const steps = document.querySelectorAll(".paper");
   const setOpen = (step, open) => {
     step.classList.toggle("is-open", open);
     step.querySelector(".step-button").setAttribute("aria-expanded", String(open));
@@ -47,18 +47,22 @@
     });
   });
   document.addEventListener("pointerdown", (event) => {
-    if (!event.target.closest(".step")) closeOthers(null);
+    if (!event.target.closest(".paper")) closeOthers(null);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeOthers(null);
   });
 
-  // Regional map: starts on Doral and widens to the Caribbean and Suriname on scroll,
-  // inside its half of the stage beside the title.
+  // Regional map: stays on Doral until it reaches mid-screen, then widens to the Caribbean
+  // and Suriname in step with the scroll, held on screen with the text under it. With reduced motion it simply shows the full region.
   const panel = document.querySelector(".map-panel");
   if (panel) {
     const find = (selector) => panel.querySelector(selector);
     const stacked = window.matchMedia("(max-width: 767.98px)");
+    const section = document.getElementById("location");
+    const track = section.querySelector(".map-track");
+    const hold = section.querySelector(".map-hold");
+    const note = section.querySelector(".map-note");
     const camera = find("#map-camera");
     const mapWindow = find("#map-window");
     const south = find("#map-south");
@@ -84,11 +88,13 @@
       element.setAttribute("y", y);
     };
 
+    let holdTop = 0;
+    let lead = 0;
+
     const draw = () => {
-      // Zooms out while the map's top edge travels from 75% to 15% of the viewport height.
-      const viewport = window.innerHeight;
-      const progress = clamp((viewport * 0.75 - panel.getBoundingClientRect().top) / (viewport * 0.6));
-      const motion = reducedMotion.matches ? Number(progress > 0.1) : progress;
+      const distance = track.offsetHeight - hold.offsetHeight;
+      const travelled = holdTop - track.getBoundingClientRect().top;
+      const motion = reducedMotion.matches ? 1 : clamp((travelled + lead) / (distance + lead));
       const zoom = ease(motion / 0.88);
 
       // Beside the title (wider screens) the map has half the stage; on phones it runs full width.
@@ -122,6 +128,8 @@
       Array.from(south.children).forEach((line) => line.setAttribute("x", southX));
       south.style.opacity = phone ? 0 : 1 - ease(motion / 0.2);
 
+      note.style.opacity = ease((motion - 0.2) / 0.2);
+
       places.forEach((place, index) => {
         const opacity = ease((motion - place.start) / 0.15);
         position(labels[index], left + place.x * scale + place.dx, top + place.y * scale + place.dy);
@@ -132,10 +140,22 @@
     };
 
     window.addEventListener("scroll", draw, { passive: true });
-    window.addEventListener("resize", draw);
-    reducedMotion.addEventListener("change", draw);
-    stacked.addEventListener("change", draw);
-    draw();
+    const measure = () => {
+      section.style.setProperty("--hold-rest", `${hold.offsetHeight - panel.offsetHeight}px`);
+      section.style.setProperty("--hold-height", `${hold.offsetHeight}px`);
+      holdTop = parseFloat(getComputedStyle(hold).top) || 0;
+      // The text below puts the held map a little above mid-screen, so the zoom starts
+      // that much before the hold: as the map itself crosses the middle.
+      const box = panel.getBoundingClientRect();
+      const mapCenter = box.top - hold.getBoundingClientRect().top + box.height / 2;
+      lead = Math.max(0, window.innerHeight / 2 - holdTop - mapCenter);
+      draw();
+    };
+
+    window.addEventListener("resize", measure);
+    reducedMotion.addEventListener("change", measure);
+    new ResizeObserver(measure).observe(hold);
+    measure();
   }
 
   // Close the phone menu after a link is chosen.
