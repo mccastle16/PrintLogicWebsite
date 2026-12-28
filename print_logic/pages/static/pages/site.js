@@ -53,14 +53,30 @@
     if (event.key === "Escape") closeOthers(null);
   });
 
+  // Document steps: a click anywhere on a step opens or closes its details.
+  // The button inside keeps it reachable by keyboard; a click on it bubbles up to the step.
+  document.querySelectorAll(".steps li").forEach((step) => {
+    const button = step.querySelector(".step-button");
+    if (!button) return;
+    const more = document.getElementById(button.getAttribute("aria-controls"));
+    step.addEventListener("click", () => {
+      // Leave it alone when someone is selecting text to copy.
+      if (String(window.getSelection())) return;
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      more.classList.toggle("is-open", open);
+    });
+  });
+
   // Regional map: stays on Doral until it reaches mid-screen, then widens to the Caribbean
-  // and Suriname in step with the scroll, held on screen with the text under it. With reduced motion it simply shows the full region.
+  // and Suriname in step with the scroll, held on screen with the text under it. It opens once and stays open, also when scrolling back up. With reduced motion it simply shows the full region.
   const panel = document.querySelector(".map-panel");
   if (panel) {
     const find = (selector) => panel.querySelector(selector);
     const stacked = window.matchMedia("(max-width: 767.98px)");
     const section = document.getElementById("location");
     const track = section.querySelector(".map-track");
+    const stage = section.querySelector(".map-stage");
     const hold = section.querySelector(".map-hold");
     const note = section.querySelector(".map-note");
     const camera = find("#map-camera");
@@ -81,7 +97,7 @@
       { x: 700, y: 204, dx: 10, dy: -5, start: 0.48 },
       { x: 568, y: 243, dx: -7, dy: -5, start: 0.55 },
       { x: 592, y: 248, dx: 8, dy: -10, start: 0.62 },
-      { x: 815, y: 339, dx: 0, dy: 4, start: 0.71 },
+      { x: 815, y: 369, dx: 0, dy: 17, start: 0.71 },
     ];
     const position = (element, x, y) => {
       element.setAttribute("x", x);
@@ -90,11 +106,13 @@
 
     let holdTop = 0;
     let lead = 0;
+    let reached = 0;
 
     const draw = () => {
       const distance = track.offsetHeight - hold.offsetHeight;
       const travelled = holdTop - track.getBoundingClientRect().top;
-      const motion = reducedMotion.matches ? 1 : clamp((travelled + lead) / (distance + lead));
+      if (reached < 1) reached = Math.max(reached, clamp((travelled + lead) / (distance + lead)));
+      const motion = reducedMotion.matches ? 1 : reached;
       const zoom = ease(motion / 0.88);
 
       // Beside the title (wider screens) the map has half the stage; on phones it runs full width.
@@ -139,15 +157,34 @@
       });
     };
 
-    window.addEventListener("scroll", draw, { passive: true });
+    // Once the map is open the held stretch has no job left, and scrolling back up through it would
+    // feel stuck. Remove it when scrolling pauses, and shift the scroll by the same amount.
+    const release = () => {
+      const top = hold.getBoundingClientRect().top;
+      if (reached < 0.9 || top > holdTop + 1 || reducedMotion.matches || track.classList.contains("is-open")) return;
+      const root = document.documentElement;
+      reached = 1;
+      root.style.overflowAnchor = "none";
+      track.classList.add("is-open");
+      window.scrollBy({ top: hold.getBoundingClientRect().top - top, behavior: "instant" });
+      requestAnimationFrame(() => { root.style.overflowAnchor = ""; });
+    };
+
+    let pause;
+    window.addEventListener("scroll", () => {
+      draw();
+      if ("onscrollend" in window) return;
+      clearTimeout(pause);
+      pause = setTimeout(release, 150);
+    }, { passive: true });
+    window.addEventListener("scrollend", release);
     const measure = () => {
       section.style.setProperty("--hold-rest", `${hold.offsetHeight - panel.offsetHeight}px`);
       section.style.setProperty("--hold-height", `${hold.offsetHeight}px`);
       holdTop = parseFloat(getComputedStyle(hold).top) || 0;
       // The text below puts the held map a little above mid-screen, so the zoom starts
       // that much before the hold: as the map itself crosses the middle.
-      const box = panel.getBoundingClientRect();
-      const mapCenter = box.top - hold.getBoundingClientRect().top + box.height / 2;
+      const mapCenter = stage.offsetTop + panel.offsetTop + panel.offsetHeight / 2;
       lead = Math.max(0, window.innerHeight / 2 - holdTop - mapCenter);
       draw();
     };

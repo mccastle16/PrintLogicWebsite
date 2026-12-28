@@ -86,10 +86,10 @@ ol { padding: 0; list-style: none; }
 @media (max-width: 767.98px) { #what-we-do { padding-top: 28px; } }
 /* Card lines in process colors: cyan, magenta, yellow, key (black). */
 .paper { display: grid; border-top: 3px solid var(--line); cursor: default; }
-.paper:nth-child(4n + 1) { border-top-color: #00AEEF; }
-.paper:nth-child(4n + 2) { border-top-color: #EC008C; }
-.paper:nth-child(4n + 3) { border-top-color: #FFF200; }
-.paper:nth-child(4n + 4) { border-top-color: #231F20; }
+:is(.paper, .steps li):nth-child(4n + 1) { border-top-color: #00AEEF; }
+:is(.paper, .steps li):nth-child(4n + 2) { border-top-color: #EC008C; }
+:is(.paper, .steps li):nth-child(4n + 3) { border-top-color: #FFF200; }
+:is(.paper, .steps li):nth-child(4n + 4) { border-top-color: #231F20; }
 .paper .step-summary { padding-top: 16px; }
 .paper .step-summary p { font-size: 15px; line-height: 1.55; }
 
@@ -107,9 +107,23 @@ ol { padding: 0; list-style: none; }
 .printers img { align-self: end; width: 100%; height: auto; }
 .printers figcaption { font-size: 13px; line-height: 1.5; }
 .printers strong { display: block; margin-bottom: 2px; color: var(--royal-blue); font-family: var(--font-heading); font-size: 16px; font-weight: 600; }
+/* Steps start level with the top of the A3 printer rather than sitting at the bottom. */
+.documents-layout > .steps { align-self: start; }
+/* Printers pin to the top too, so opening a step only grows the row downward and they never move. */
+.documents-layout > .printers { align-self: start; }
 .steps li { padding-block: 22px 24px; border-top: 3px solid var(--royal-blue); }
 .steps li:last-child { padding-bottom: 0; }
 .steps h3 { font-size: 22px; }
+/* Each step's + opens a short list under it; the + turns into a − while open. */
+.steps .step-button[aria-expanded="true"]::after { content: "\2212"; }
+.js .steps li, .steps .step-button { cursor: pointer; }
+.js .step-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 300ms ease-in, visibility 0s 300ms; }
+.js .step-more.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 400ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }
+.step-details { min-height: 0; overflow: hidden; }
+.step-details > div:first-child { margin-top: 16px; }
+.step-details > div { padding-block: 8px; border-top: 1px solid var(--line); }
+.step-details dt { color: var(--heading); font-size: 15px; font-weight: 500; }
+.step-details dd { font-size: 15px; line-height: 1.5; }
 
 /* Printed sheets: each card's top line is the printer slot. The sheet shares a grid
    cell with the summary, so room is reserved and the page never jumps. */
@@ -136,10 +150,15 @@ ol { padding: 0; list-style: none; }
    widens to the region, then scroll on. The track's extra height is the scroll distance the zoom takes.
    site.js measures the held block (--hold-height) and the block without the map (--hold-rest), so the
    map can shrink to --map-room and everything fits on one screen. */
-#location { --map-room: calc(100svh - var(--hold-rest, 226px) - 40px); --hold-top: max(0px, calc(50svh - var(--hold-height, 726px) / 2)); scroll-margin-top: max(0px, calc(var(--hold-top) - 96px)); }
+#location { --map-room: calc(100svh - var(--hold-rest, 226px) - 40px); --hold-top: max(0px, calc(50svh - var(--hold-height, 726px) / 2)); }
 @media (prefers-reduced-motion: no-preference) {
   .js .map-track::after { content: ""; display: block; height: 90svh; }
   .js .map-hold { position: sticky; top: var(--hold-top); }
+  /* The map opens once per visit; site.js then drops the extra scroll distance. The space above and
+     below the block covers the rest of the screen, so nothing visible moves when that happens. */
+  .js .map-track.is-open::after { display: none; }
+  .js #location { padding-top: max(96px, var(--hold-top)); }
+  .js .map-track + .address-card { margin-top: max(56px, var(--hold-top)); }
 }
 /* Map (left, 5/9) | title (right, 4/9), split by a short divider. site.js zooms the map inside its column. */
 .map-stage { position: relative; display: grid; grid-template-columns: 5fr 4fr; height: clamp(300px, var(--map-room), clamp(340px, 42vw, 500px)); }
@@ -152,8 +171,7 @@ ol { padding: 0; list-style: none; }
 .map-panel svg { display: block; width: 100%; height: 100%; }
 .map-coasts, .map-florida, .map-place-outline { fill: none; stroke: var(--soft-blue); stroke-linejoin: round; stroke-linecap: round; }
 .map-coasts { stroke-width: 0.9; stroke-opacity: 0.6; }
-.map-florida { stroke-width: 1.15; }
-.map-place-outline { fill: var(--royal-blue); stroke-width: 1.65; }
+.map-florida, .map-place-outline { stroke-width: 1.15; }
 .map-coasts path, .map-florida path, .map-place-outline { vector-effect: non-scaling-stroke; }
 .map-labels { fill: var(--white); stroke: var(--night-navy); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; font-weight: 500; }
 #map-pin { fill: var(--white); stroke: var(--royal-blue); stroke-width: 3; }
@@ -175,8 +193,8 @@ html:not(.js) :is(.map-panel, .map-divider) { display: none; }
 /* About */
 /* Stacked: leaders sit under the heading rather than beside it. */
 .about { padding-top: 0; grid-template-columns: 1fr; row-gap: 40px; }
-.about-intro { max-width: 480px; margin-top: 20px; }
-.leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); width: 100%; max-width: 760px; justify-self: center; }
+.about-intro { max-width: none; margin-top: 20px; }
+.leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 10vw, 140px); width: 100%; max-width: 860px; justify-self: center; }
 
 .leaders article { font-size: 15px; line-height: 1.5; }
 .leaders h3 { margin: 16px 0 0; }
@@ -226,7 +244,7 @@ footer.dark { border-top: 1px solid var(--line); }
 }
 @media (max-width: 479.98px) {
   .papers { grid-template-columns: 1fr; gap: 16px; }
-  .leaders { gap: 20px; }
+  .leaders { gap: 32px; }
   .address-card { flex-direction: column; align-items: flex-start; }
   .address-card img { width: 100%; }
   /* One column: the sheet pushes the next card down instead of reserving space. */
@@ -247,7 +265,7 @@ footer.dark { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .site-nav-link, .text-link, .site-nav .collapsing, .sheet, .paper.is-open .sheet, .sheet-slot, .paper.is-open .sheet-slot { transition: none; }
+  .button, .site-nav-link, .text-link, .site-nav .collapsing, .sheet, .paper.is-open .sheet, .sheet-slot, .paper.is-open .sheet-slot, .step-more, .step-more.is-open { transition: none; }
   .button:hover { transform: none; }
 }
 @media print { .js .reveal { opacity: 1; transform: none; } }
