@@ -17,10 +17,15 @@
 
   --ease-enter: 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-hover: 150ms ease;
+
+  /* Nav bar: a floating tile, and the strip at the top of the screen that content keeps clear of */
+  --nav-gap: 12px;
+  --nav-tile: 64px;
+  --nav-space: calc(var(--nav-tile) + 2 * var(--nav-gap));
 }
 
 /* Base */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-space); }
 body { margin: 0; background: var(--night-navy); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
 h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; text-wrap: balance; }
 h2 { margin: 0; max-width: 680px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -0.01em; }
@@ -45,21 +50,34 @@ ol { padding: 0; list-style: none; }
 .button:hover { background: var(--royal-blue-hover); transform: translateY(-2px); }
 .button-small { padding: 12px 20px; font-size: 14px; }
 
-.skip-link { position: absolute; top: 8px; left: 8px; z-index: 10; padding: 8px 16px; border-radius: 8px; background: var(--white); color: var(--night-navy); transform: translateY(-200%); }
+.skip-link { position: absolute; top: 8px; left: 8px; z-index: 1040; padding: 8px 16px; border-radius: 8px; background: var(--white); color: var(--night-navy); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 
+/* Where menu links land: each heading clears the nav bar */
+#what-we-do { scroll-margin-top: -8px; }
+#documents, #about, #contact { scroll-margin-top: 24px; }
+#location { scroll-margin-top: calc(-1 * var(--nav-space)); }
+
 /* Hero */
-.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(640px, 100svh, 860px); color: var(--white); }
+.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(640px, 100svh, 860px); padding-top: 101px; color: var(--white); }
 .hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15, 23, 36, 0.82) 0%, rgba(15, 23, 36, 0.7) 45%, rgba(15, 23, 36, 0.92) 100%); }
 
-.site-nav { padding: 28px 0; }
-.site-nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.site-nav .navbar-brand { margin: 0; padding: 0; }
-.site-nav .navbar-brand img { display: block; }
+/* Nav: a see-through tile that stays at the top and blurs the page behind it.
+   Text is white over dark sections and dark over light ones; site.js toggles .on-light. */
+.site-nav { --nav-fg: var(--white); --nav-hover: var(--soft-blue); position: fixed; inset: var(--nav-gap) 0 auto; z-index: 1030; padding: 0 clamp(1.5rem, 4vw, 4rem); pointer-events: none; }
+.site-nav.on-light { --nav-fg: var(--night-navy); --nav-hover: var(--royal-blue); }
+.nav-tile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; min-height: var(--nav-tile); padding: 9px 10px 9px 20px; border-radius: 10px; background: rgba(171, 171, 171, 0.1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); pointer-events: auto; transition: background-color 350ms ease; }
+.site-nav .navbar-brand { display: grid; margin: 0; padding: 0; }
+.site-nav .navbar-brand img { grid-area: 1 / 1; display: block; transition: opacity 350ms ease; }
+.site-nav:not(.on-light) .logo-on-light, .site-nav.on-light .logo-on-dark { opacity: 0; }
+.site-nav.on-light .navbar-toggler-icon { filter: invert(1); }
+.site-nav.on-light .navbar-toggler { border-color: rgba(15, 23, 36, 0.3); }
+.site-nav .navbar-toggler:focus { box-shadow: none; }
+.site-nav :focus-visible { outline-color: var(--nav-hover); }
 .site-nav .navbar-collapse { flex-grow: 0; gap: 28px; }
-.site-nav-link { color: var(--white); font-size: 14px; text-decoration: none; transition: color var(--ease-hover); }
-.site-nav-link:hover { color: var(--soft-blue); }
+.site-nav-link { color: var(--nav-fg); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 350ms ease; }
+.site-nav-link:hover { color: var(--nav-hover); }
 
 .hero-text { display: flex; flex-grow: 1; flex-direction: column; align-items: center; justify-content: center; padding: 64px 24px 120px; text-align: center; }
 .hero-text .label { margin-bottom: 24px; }
@@ -150,7 +168,7 @@ ol { padding: 0; list-style: none; }
    widens to the region, then scroll on. The track's extra height is the scroll distance the zoom takes.
    site.js measures the held block (--hold-height) and the block without the map (--hold-rest), so the
    map can shrink to --map-room and everything fits on one screen. */
-#location { --map-room: calc(100svh - var(--hold-rest, 226px) - 40px); --hold-top: max(0px, calc(50svh - var(--hold-height, 726px) / 2)); }
+#location { --map-room: calc(100svh - var(--hold-rest, 226px) - var(--nav-space) - 20px); --hold-top: max(var(--nav-space), calc(50svh + (var(--nav-space) - var(--hold-height, 726px)) / 2)); }
 @media (prefers-reduced-motion: no-preference) {
   .js .map-track::after { content: ""; display: block; height: 90svh; }
   .js .map-hold { position: sticky; top: var(--hold-top); }
@@ -158,7 +176,7 @@ ol { padding: 0; list-style: none; }
      below the block covers the rest of the screen, so nothing visible moves when that happens. */
   .js .map-track.is-open::after { display: none; }
   .js #location { padding-top: max(96px, var(--hold-top)); }
-  .js .map-track + .address-card { margin-top: max(56px, var(--hold-top)); }
+  .js .map-track + .address-card { margin-top: max(56px, calc(var(--hold-top) - var(--nav-space))); }
 }
 /* Map (left, 5/9) | title (right, 4/9), split by a short divider. site.js zooms the map inside its column. */
 .map-stage { position: relative; display: grid; grid-template-columns: 5fr 4fr; height: clamp(300px, var(--map-room), clamp(340px, 42vw, 500px)); }
@@ -220,7 +238,12 @@ footer.dark { border-top: 1px solid var(--line); }
 }
 @media (max-width: 767.98px) {
   .section { padding-block: 64px; }
-  .site-nav { padding: 20px 0; }
+  :root { --nav-gap: 6px; --nav-tile: 56px; }
+  .hero { padding-top: 84px; }
+  .site-nav { padding: 0 12px; }
+  .nav-tile { max-height: calc(100svh - 2 * var(--nav-gap)); padding: 6px 12px; overflow-y: auto; }
+  /* Menu open: one solid panel, so the links read over anything. site.js keeps it out of .on-light. */
+  .site-nav.is-menu .nav-tile { background: var(--night-navy); }
   .site-nav .navbar-collapse { flex-basis: 100%; }
   .site-nav-link { display: block; padding: 12px 0; font-size: 16px; }
   .site-nav .button { margin-top: 8px; }
@@ -235,7 +258,7 @@ footer.dark { border-top: 1px solid var(--line); }
   .map-title h2 { max-width: none; font-size: clamp(32px, 8vw, 40px); }
   .map-rule { margin-top: 16px; }
   .map-note { max-width: none; margin-top: 16px; font-size: 15px; }
-  .map-panel { order: 1; height: clamp(180px, var(--map-room), 320px); margin-top: 20px; }
+  .map-panel { order: 1; height: clamp(160px, var(--map-room), 320px); margin-top: 20px; }
   .map-divider { display: none; }
   .places { gap: 20px; padding-top: 20px; }
   .places p { font-size: 15px; line-height: 1.5; }
@@ -265,7 +288,7 @@ footer.dark { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .site-nav-link, .text-link, .site-nav .collapsing, .sheet, .paper.is-open .sheet, .sheet-slot, .paper.is-open .sheet-slot, .step-more, .step-more.is-open { transition: none; }
+  .button, .site-nav-link, .nav-tile, .navbar-brand img, .text-link, .site-nav .collapsing, .sheet, .paper.is-open .sheet, .sheet-slot, .paper.is-open .sheet-slot, .step-more, .step-more.is-open { transition: none; }
   .button:hover { transform: none; }
 }
-@media print { .js .reveal { opacity: 1; transform: none; } }
+@media print { .site-nav { position: absolute; } .js .reveal { opacity: 1; transform: none; } }

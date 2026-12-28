@@ -2,27 +2,29 @@
 {% load static %}
 {% block title %}Printlogic Systems | Office printers and document solutions in Doral, Florida{% endblock %}
 {% block content %}
+<nav class="site-nav navbar navbar-expand-md" data-bs-theme="dark" aria-label="Main">
+  <div class="nav-tile">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      {# site.js shows the dark-text logo while the bar is over a light section. #}
+      <img class="logo-on-dark" src="{% static 'pages/img/logo-dark-bg.png' %}" alt="Printlogic Systems" width="135" height="44">
+      <img class="logo-on-light" src="{% static 'pages/img/logo-light-bg.png' %}" alt="" width="135" height="44">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="site-menu">
+      <a class="site-nav-link" href="#what-we-do">What we do</a>
+      <a class="site-nav-link" href="#documents">Document solutions</a>
+      <a class="site-nav-link" href="#location">Location</a>
+      <a class="site-nav-link" href="#about">About</a>
+      <a class="button button-small" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
 <div class="hero">
   {# Placeholder image: replace with a real photo before launch. #}
   <img class="hero-photo" src="{% static 'pages/img/hero-placeholder.jpg' %}" alt="" width="1792" height="768" fetchpriority="high">
-
-  <nav class="site-nav navbar navbar-expand-md" data-bs-theme="dark" aria-label="Main">
-    <div class="wrap">
-      <a class="navbar-brand" href="{% url 'home' %}">
-        <img src="{% static 'pages/img/logo-dark-bg.png' %}" alt="Printlogic Systems" width="135" height="44">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="site-menu">
-        <a class="site-nav-link" href="#what-we-do">What we do</a>
-        <a class="site-nav-link" href="#documents">Document solutions</a>
-        <a class="site-nav-link" href="#location">Location</a>
-        <a class="site-nav-link" href="#about">About</a>
-        <a class="button button-small" href="#contact">Get in touch</a>
-      </div>
-    </div>
-  </nav>
 
   <header class="hero-text">
     <p class="label enter">Serving South Florida, the Caribbean and Latin America</p>

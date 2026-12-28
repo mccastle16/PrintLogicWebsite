@@ -195,9 +195,31 @@
     measure();
   }
 
-  // Close the phone menu after a link is chosen.
+  // Nav bar: dark text while a light section is behind it, white text everywhere else.
+  const nav = document.querySelector(".site-nav");
   const menu = document.getElementById("site-menu");
-  if (!menu) return;
+  if (!nav || !menu) return;
+  const tile = nav.querySelector(".nav-tile");
+  const lightSections = document.querySelectorAll(".light");
+  let menuOpen = false;
+  const matchSection = () => {
+    const middle = tile.getBoundingClientRect().top + tile.offsetHeight / 2;
+    const overLight = Array.from(lightSections).some((section) => {
+      const box = section.getBoundingClientRect();
+      return box.top <= middle && box.bottom > middle;
+    });
+    nav.classList.toggle("is-menu", menuOpen);
+    nav.classList.toggle("on-light", overLight && !menuOpen);
+  };
+  const setMenu = (open) => () => { menuOpen = open; matchSection(); };
+  menu.addEventListener("show.bs.collapse", setMenu(true));
+  menu.addEventListener("hidden.bs.collapse", setMenu(false));
+  window.addEventListener("scroll", matchSection, { passive: true });
+  window.addEventListener("resize", matchSection);
+  window.addEventListener("pageshow", matchSection);
+  matchSection();
+
+  // Close the phone menu after a link is chosen.
   menu.addEventListener("click", (event) => {
     if (event.target.closest("a") && menu.classList.contains("show")) {
       bootstrap.Collapse.getOrCreateInstance(menu).hide();
